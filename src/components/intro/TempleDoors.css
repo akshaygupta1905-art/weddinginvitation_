@@ -1,0 +1,110 @@
+.temple-scene {
+  min-height: 100vh;
+  background: radial-gradient(circle, #702536, #210811);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+  padding: 30px 15px;
+}
+
+.temple-heading {
+  text-align: center;
+  color: #e8d19b;
+  margin-bottom: 35px;
+  z-index: 2;
+}
+
+.temple-heading p {
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+
+.temple-heading h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(35px, 7vw, 65px);
+  margin-top: 12px;
+}
+
+.temple-heading h1 span {
+  color: #c9a45c;
+  font-style: italic;
+}
+
+.temple-doors {
+  width: min(90vw, 650px);
+  height: min(55vh, 480px);
+  display: flex;
+  border: 5px solid #c9a45c;
+  box-shadow: 0 0 50px #000;
+  perspective: 1200px;
+  background: #18090c;
+}
+
+.door {
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, #260d12, #6c3025, #301016);
+  border: 5px double #c9a45c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 1.5s ease-in-out;
+  transform-style: preserve-3d;
+}
+
+.left-door {
+  transform-origin: left center;
+}
+
+.right-door {
+  transform-origin: right center;
+}
+
+.door-design {
+  width: 75%;
+  height: 85%;
+  border: 3px double #d6b66f;
+  display: grid;
+  place-items: center;
+  color: #e8d19b;
+  font-size: 75px;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 15px,
+    rgba(201, 164, 92, 0.08) 16px
+  );
+}
+
+.doors-open .left-door {
+  transform: rotateY(-105deg);
+}
+
+.doors-open .right-door {
+  transform: rotateY(105deg);
+}
+
+.enter-button {
+  margin-top: 30px;
+  padding: 14px 35px;
+  background: #c9a45c;
+  color: #211519;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  letter-spacing: 1px;
+  z-index: 2;
+}
+
+.enter-button:disabled {
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .door {
+    transition-duration: 0.01ms;
+  }
+}

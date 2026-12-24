@@ -561,9 +561,10 @@
   width: 96px;
   height: 96px;
 }
-.invite-closing__crest > * {
-  max-width: 100%;
-  max-height: 100%;
+/* emblem ko 96px box ke andar rakho, warna text par chadh jata hai */
+.invite-closing__crest .ganesha-crest {
+  width: 100%;
+  height: 100%;
 }
 .invite-closing__blessing {
   color: var(--color-gold-shimmer);
@@ -686,6 +687,7 @@
 
 /* Scroll reveal wrapper */
 .event-scroll-item {
+  --event-delay: var(--col-delay, 0ms);
   position: relative;
   width: 100%;
   min-width: 0;
@@ -739,26 +741,33 @@
   transform: scaleX(1);
 }
 
-/* Vertical unfolding animation */
+/* Vertical unfolding animation.
+   clip-path se card ki jagah pehle se reserved rehti hai, isliye
+   page ki height nahi badalti aur neeche ke sections nahi khisakte. */
 .event-scroll-body {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.9s cubic-bezier(0.22, 1, 0.36, 1)
+  clip-path: inset(0 -70px 100% -70px);
+  transition: clip-path 0.9s cubic-bezier(0.22, 1, 0.36, 1)
     var(--event-delay, 0ms);
 }
 
 .event-scroll-item.is-unfolded .event-scroll-body {
-  grid-template-rows: 1fr;
+  clip-path: inset(0 -70px -100px -70px);
 }
 
-.event-scroll-clip {
-  min-height: 0;
-  overflow: hidden;
-  border-radius: 16px;
+/* Neeche wali rod unfold ke saath neeche aati hai */
+.event-scroll-item .event-scroll-rod--bottom {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  margin: 0;
+  transition:
+    top 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--event-delay, 0ms),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--event-delay, 0ms),
+    opacity 0.6s ease var(--event-delay, 0ms);
 }
 
-.event-scroll-item.is-settled .event-scroll-clip {
-  overflow: visible;
+.event-scroll-item.is-unfolded .event-scroll-rod--bottom {
+  top: calc(100% - 2px);
 }
 
 /* Inner card reveal */
@@ -967,6 +976,11 @@
 
 /* Mobile */
 @media (max-width: 720px) {
+  /* ek column me har card apne time par khulta hai, extra delay nahi */
+  .event-scroll-item {
+    --event-delay: 0ms;
+  }
+
   .events-unfold-grid {
     grid-template-columns: minmax(0, 1fr);
     width: 100%;
@@ -994,6 +1008,10 @@
 
   .event-scroll-body {
     transition-duration: 0.72s;
+  }
+
+  .event-scroll-item .event-scroll-rod--bottom {
+    transition-duration: 0.72s, 0.72s, 0.6s;
   }
 
   .event-scroll-inner {
@@ -1044,7 +1062,11 @@
   }
 
   .event-scroll-body {
-    grid-template-rows: 1fr;
+    clip-path: none;
+  }
+
+  .event-scroll-item .event-scroll-rod--bottom {
+    top: calc(100% - 2px);
   }
 
   .event-scroll-inner {
@@ -1055,9 +1077,5 @@
   .event-scroll-rod {
     opacity: 0.9;
     transform: none;
-  }
-
-  .event-scroll-clip {
-    overflow: visible;
   }
 }

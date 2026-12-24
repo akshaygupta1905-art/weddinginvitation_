@@ -36,13 +36,14 @@ function useScrollReveal(containerRef) {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting || entry.boundingClientRect.bottom < 0) {
             entry.target.classList.add("is-visible");
             observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.14, rootMargin: "0px 0px -40px 0px" },
+      // threshold 0: lamba section bhi time par dikhe
+      { threshold: 0, rootMargin: "0px 0px -12% 0px" },
     );
 
     items.forEach((el) => observer.observe(el));
@@ -263,8 +264,9 @@ function WeddingInvitation({ onBackToVandana, onBackToLanding }) {
           id="invite-events"
           className="invite-section invite-events-section"
         >
-          <div className="invite-container reveal-on-scroll">
-            <div className="section-heading-block">
+          {/* Cards ka apna reveal hai, isliye yahan sirf heading fade hoti hai */}
+          <div className="invite-container">
+            <div className="section-heading-block reveal-on-scroll">
               <p className="section-kicker section-kicker--light">
                 विवाह समारोह
               </p>

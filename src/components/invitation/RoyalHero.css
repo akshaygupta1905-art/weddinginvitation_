@@ -1,0 +1,443 @@
+/* ==========================================================================
+   RoyalHero — Post-Envelope Full-Bleed Burgundy Hero Section
+   ========================================================================== */
+
+.royal-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: calc(100svh - 58px);
+  padding: clamp(56px, 9vh, 88px) 16px clamp(32px, 5vh, 48px);
+  background: radial-gradient(
+    ellipse 72% 62% at 50% 42%,
+    #6c152d 0%,
+    #460a1c 48%,
+    #25040f 100%
+  );
+  color: #f8efdc;
+  text-align: center;
+}
+
+.royal-hero__backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(
+      circle at 50% 34%,
+      rgba(244, 200, 108, 0.16) 0%,
+      transparent 44%
+    ),
+    radial-gradient(
+      ellipse at 50% 100%,
+      rgba(15, 2, 7, 0.55) 0%,
+      transparent 60%
+    );
+}
+
+/* ---------- Hanging Garlands ---------- */
+.rh-garlands {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 220px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.rh-garland {
+  position: absolute;
+  top: -4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  animation: rhGarlandSway 5.6s ease-in-out infinite alternate;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+}
+
+.rh-garland--center {
+  left: 50%;
+  transform: translateX(-50%);
+  animation-name: rhGarlandSwayCenter;
+}
+
+.rh-garland__string {
+  width: 1.5px;
+  height: 4px;
+  background: #d9b25d;
+}
+
+.rh-garland__bloom {
+  display: block;
+  width: clamp(22px, 3vw, 32px);
+  height: clamp(22px, 3vw, 32px);
+  margin-top: -5px;
+}
+
+.rh-garland__bell {
+  display: block;
+  width: clamp(16px, 2.2vw, 22px);
+  height: auto;
+  margin-top: -4px;
+}
+
+/* ---------- Floating Pink Rose Petals ---------- */
+.rh-petals {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.rh-petal {
+  position: absolute;
+  top: -28px;
+  border-radius: 75% 22% 72% 28% / 64% 34% 66% 36%;
+  opacity: 0;
+  background: radial-gradient(
+    circle at 32% 30%,
+    #ffdce6 0%,
+    #e98eab 65%,
+    #bc5678 100%
+  );
+  filter: drop-shadow(0 2px 5px rgba(20, 4, 8, 0.35));
+  animation-name: rhPetalFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* ---------- Main Hero Content ---------- */
+.royal-hero__content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, 560px);
+  margin-inline: auto;
+  gap: clamp(4px, 0.9vh, 10px);
+}
+
+.rh-invocation {
+  margin: 0;
+  font-family: "Noto Serif Devanagari", serif;
+  font-size: clamp(12px, 1.8vw, 15px);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: #f4e2b8;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.royal-invite-site h1.rh-hindi-title,
+.rh-hindi-title {
+  margin: 0;
+  font-family: "Rozha One", "Noto Serif Devanagari", serif;
+  font-size: clamp(36px, 7vw, 56px);
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: 0.02em;
+  background: linear-gradient(
+    180deg,
+    #fff4cc 0%,
+    #f0cc74 48%,
+    #b8842a 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.55));
+}
+
+/* ---------- Golden Ring + Peacocks + Lotus Crest ---------- */
+.rh-crest {
+  position: relative;
+  width: clamp(230px, 46vw, 310px);
+  height: clamp(210px, 42vw, 275px);
+  margin: clamp(2px, 0.6vh, 8px) 0 clamp(0px, 0.4vh, 6px);
+  display: grid;
+  place-items: center;
+}
+
+.rh-crest__glow {
+  position: absolute;
+  width: 78%;
+  height: 78%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 214, 122, 0.46) 0%,
+    rgba(218, 165, 62, 0.18) 48%,
+    transparent 74%
+  );
+  animation: rhGlowPulse 4.5s ease-in-out infinite alternate;
+}
+
+.rh-crest__ring {
+  position: relative;
+  z-index: 1;
+  width: clamp(190px, 38vw, 250px);
+  height: clamp(190px, 38vw, 250px);
+  filter: drop-shadow(0 10px 26px rgba(0, 0, 0, 0.55));
+}
+
+.rh-crest__monogram {
+  position: absolute;
+  z-index: 2;
+  font-family: "Great Vibes", "Cormorant Garamond", cursive;
+  font-size: clamp(46px, 9.5vw, 66px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  background: linear-gradient(180deg, #fff5d1 0%, #e8c166 55%, #b5822a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.55));
+  padding: 0 8px;
+}
+
+.rh-peacock {
+  position: absolute;
+  bottom: clamp(16px, 3.6vw, 26px);
+  z-index: 3;
+  width: clamp(118px, 24vw, 168px);
+  height: auto;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.5));
+  pointer-events: none;
+}
+
+.rh-peacock--left {
+  left: clamp(-24px, -4vw, -8px);
+}
+
+.rh-peacock--right {
+  right: clamp(-24px, -4vw, -8px);
+  transform: scaleX(-1);
+}
+
+.rh-lotus-cluster {
+  position: absolute;
+  bottom: clamp(0px, 0.6vw, 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  width: clamp(148px, 31vw, 206px);
+  height: auto;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.45));
+  pointer-events: none;
+}
+
+/* ---------- Couple Calligraphy ---------- */
+.rh-couple {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.rh-couple__name {
+  font-family: "Great Vibes", "Cormorant Garamond", cursive;
+  font-size: clamp(46px, 9.5vw, 68px);
+  font-weight: 400;
+  line-height: 1.04;
+  background: linear-gradient(180deg, #fff5cf 0%, #eac365 55%, #b8842a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
+  padding-inline: 10px;
+}
+
+.rh-couple__weds-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: min(210px, 60vw);
+  margin: 2px 0;
+}
+
+.rh-couple__line {
+  flex: 1;
+  height: 1px;
+}
+
+.rh-couple__line--left {
+  background: linear-gradient(90deg, transparent, rgba(232, 204, 134, 0.72));
+}
+
+.rh-couple__line--right {
+  background: linear-gradient(90deg, rgba(232, 204, 134, 0.72), transparent);
+}
+
+.rh-couple__weds {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(16px, 2.8vw, 20px);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #f6e7c6;
+}
+
+/* ---------- Date & City Block ---------- */
+.rh-meta {
+  width: min(100%, 290px);
+  margin: clamp(8px, 1.5vh, 14px) auto clamp(12px, 2vh, 20px);
+  padding: 10px 12px;
+  border-top: 1px solid rgba(232, 209, 155, 0.4);
+  border-bottom: 1px solid rgba(232, 209, 155, 0.4);
+}
+
+.rh-meta__line {
+  margin: 2px 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(14px, 2.5vw, 17px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #f5e7c9;
+  line-height: 1.35;
+}
+
+.rh-meta__dropcap {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 1.24em;
+  color: #f0cd74;
+  margin-right: 1px;
+}
+
+/* ---------- SCROLL TO EXPLORE CTA ---------- */
+.rh-scroll-cta {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  color: #e8d19b;
+  text-decoration: none;
+  font-family: "Poppins", system-ui, sans-serif;
+  font-size: clamp(11px, 1.5vw, 12.5px);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.rh-scroll-cta svg {
+  animation: rhChevronBounce 1.8s ease-in-out infinite;
+}
+
+.rh-scroll-cta:hover,
+.rh-scroll-cta:focus-visible {
+  color: #fff3cc;
+  transform: translateY(2px);
+}
+
+.rh-scroll-cta:focus-visible {
+  outline: 1.5px solid #e8d19b;
+  outline-offset: 4px;
+  border-radius: 999px;
+}
+
+/* ---------- Animations ---------- */
+@keyframes rhGarlandSway {
+  from {
+    transform: rotate(-1.8deg);
+  }
+  to {
+    transform: rotate(1.8deg);
+  }
+}
+
+@keyframes rhGarlandSwayCenter {
+  from {
+    transform: translateX(-50%) rotate(-1.4deg);
+  }
+  to {
+    transform: translateX(-50%) rotate(1.4deg);
+  }
+}
+
+@keyframes rhGlowPulse {
+  from {
+    opacity: 0.72;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes rhChevronBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(5px);
+    opacity: 1;
+  }
+}
+
+@keyframes rhPetalFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) rotate(var(--rh-rot, 0deg));
+  }
+  12% {
+    opacity: 0.82;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--rh-drift, 20px), 92vh, 0)
+      rotate(calc(var(--rh-rot, 0deg) + 210deg));
+  }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 520px) {
+  .rh-garlands {
+    height: 170px;
+  }
+
+  .rh-garland:nth-child(4),
+  .rh-garland:nth-child(6) {
+    display: none;
+  }
+
+  .royal-hero {
+    padding-top: 86px;
+  }
+
+  .rh-peacock--left {
+    left: -26px;
+  }
+
+  .rh-peacock--right {
+    right: -26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rh-garland,
+  .rh-crest__glow,
+  .rh-petal,
+  .rh-scroll-cta svg {
+    animation: none;
+  }
+
+  .rh-petal {
+    display: none;
+  }
+}

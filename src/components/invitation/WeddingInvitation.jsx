@@ -1,11 +1,8 @@
 import { useEffect, useRef } from "react";
 import {
   ArrowLeft,
-  Calendar,
-  ChevronDown,
   Compass,
   ExternalLink,
-  ImagePlus,
   MapPin,
   RotateCcw,
 } from "lucide-react";
@@ -18,8 +15,8 @@ import {
   RoyalDivider,
 } from "../intro/RoyalOrnaments";
 import EventsCarousel from "./EventsCarousel";
-import InvitationPetals from "./InvitationPetals";
 import MusicPlayer from "./MusicPlayer";
+import RoyalHero from "./RoyalHero";
 import "./WeddingInvitation.css";
 
 function useScrollReveal(containerRef) {
@@ -104,95 +101,14 @@ function WeddingInvitation({ onBackToVandana, onBackToLanding }) {
 
       <main>
         {/* ------------------------------------------------------------------
-            SECTION 1 — Wedding Hero Section
+            SECTION 1 — Royal Wedding Hero Section (Post-Envelope)
         ------------------------------------------------------------------- */}
-        <section
-          id="invite-hero"
-          className="invite-hero"
-          aria-label="Wedding Hero"
-        >
-          <div className="invite-hero__jaali" aria-hidden="true" />
-          <div className="invite-hero__glow" aria-hidden="true" />
-          <div className="invite-hero__mandala" aria-hidden="true">
-            <MandalaHalo />
-          </div>
-
-          <InvitationPetals />
-
-          <div className="invite-hero__arch-frame">
-            <CornerFiligree className="invite-hero__corner invite-hero__corner--tl" />
-            <CornerFiligree className="invite-hero__corner invite-hero__corner--tr" />
-            <CornerFiligree className="invite-hero__corner invite-hero__corner--bl" />
-            <CornerFiligree className="invite-hero__corner invite-hero__corner--br" />
-
-            <p className="invite-hero__invocation">{headings.invocation}</p>
-            <h1 className="invite-hero__hindi">{headings.hindiTitle}</h1>
-
-            <RoyalDivider className="invite-hero__divider" />
-
-            <p className="invite-hero__eyebrow">{headings.eyebrow}</p>
-
-            {/* Couple Heading */}
-            <h2 className="invite-hero__couple" aria-label={coupleLabel}>
-              <span className="invite-hero__name">{couple.bride}</span>
-              <span className="invite-hero__weds">Weds</span>
-              <span className="invite-hero__name">{couple.groom}</span>
-            </h2>
-
-            {/* Decorative Arch Frame for Couple Photograph */}
-            <figure className="couple-frame">
-              <div className="couple-frame__halo" aria-hidden="true" />
-              <div className="couple-frame__arch">
-                {couple.photoUrl ? (
-                  <img
-                    src={couple.photoUrl}
-                    alt={couple.photoAlt}
-                    className="couple-frame__img"
-                  />
-                ) : (
-                  <div
-                    className="couple-frame__placeholder"
-                    role="img"
-                    aria-label="Couple photograph placeholder"
-                  >
-                    <ImagePlus size={26} aria-hidden="true" />
-                    <span className="couple-frame__monogram">
-                      {couple.monogram}
-                    </span>
-                    <span className="couple-frame__caption">
-                      Couple Photograph — Coming Soon
-                    </span>
-                  </div>
-                )}
-              </div>
-              <figcaption className="sr-only">{coupleLabel}</figcaption>
-            </figure>
-
-            {/* Wedding Date & City */}
-            <div className="invite-hero__details">
-              <div className="hero-detail-pill">
-                <Calendar size={14} aria-hidden="true" />
-                <span>{dateDisplay}</span>
-              </div>
-              <span className="hero-detail-sep" aria-hidden="true">
-                ✦
-              </span>
-              <div className="hero-detail-pill">
-                <MapPin size={14} aria-hidden="true" />
-                <span>{cityDisplay}</span>
-              </div>
-            </div>
-
-            <a
-              href="#invite-message"
-              className="invite-hero__scroll"
-              aria-label="Scroll to invitation message"
-            >
-              <span>Scroll to Explore</span>
-              <ChevronDown size={16} aria-hidden="true" />
-            </a>
-          </div>
-        </section>
+        <RoyalHero
+          couple={couple}
+          headings={headings}
+          dateDisplay={dateDisplay}
+          cityDisplay={cityDisplay}
+        />
 
         {/* ------------------------------------------------------------------
             SECTION 2 — Traditional Invitation Message Section

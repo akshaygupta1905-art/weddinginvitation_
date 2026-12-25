@@ -105,7 +105,11 @@ function ShubhVivah({ onOpenInvitation }) {
               <span className="open-invite-btn__label">
                 {isOpening ? "Opening Invitation..." : "Open Invitation"}
               </span>
-              <Sparkles className="open-invite-btn__icon" size={16} aria-hidden="true" />
+              <Sparkles
+                className="open-invite-btn__icon"
+                size={16}
+                aria-hidden="true"
+              />
             </button>
           </div>
         </div>

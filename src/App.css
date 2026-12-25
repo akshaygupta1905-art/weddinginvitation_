@@ -1,0 +1,120 @@
+.wedding-home {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 18px;
+  background: radial-gradient(
+    ellipse at center,
+    #742536 0%,
+    #4a101d 55%,
+    #210811 100%
+  );
+  position: relative;
+  overflow: hidden;
+}
+
+.royal-frame {
+  width: min(100%, 850px);
+  min-height: 620px;
+  padding: 65px 25px;
+  border: 2px solid var(--color-gold);
+  outline: 1px solid var(--color-gold);
+  outline-offset: 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: var(--shadow-royal);
+  position: relative;
+}
+
+.top-label,
+.bottom-label {
+  color: var(--color-gold-light);
+  font-size: 11px;
+  letter-spacing: 5px;
+}
+
+.royal-symbol {
+  color: var(--color-gold);
+  font-size: 65px;
+  margin: 25px 0;
+}
+
+.invitation-text {
+  color: var(--color-ivory);
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+.couple-names {
+  font-family: var(--font-heading);
+  color: var(--color-gold-light);
+  font-size: clamp(55px, 10vw, 100px);
+  font-weight: 500;
+  line-height: 0.95;
+  margin: 25px 0;
+}
+
+.couple-names span {
+  display: block;
+  font-size: 30px;
+  font-style: italic;
+  margin: 15px 0;
+}
+
+.gold-divider {
+  color: var(--color-gold);
+  margin: 20px 0;
+  letter-spacing: 5px;
+}
+
+.wedding-date {
+  color: var(--color-gold-light);
+  letter-spacing: 4px;
+  font-size: 15px;
+  margin: 15px 0;
+}
+
+.venue-name {
+  color: var(--color-ivory);
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+.open-invitation {
+  background: var(--color-gold);
+  color: var(--color-dark);
+  border: none;
+  padding: 14px 30px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  transition: 0.3s ease;
+}
+
+.open-invitation:hover {
+  background: var(--color-gold-light);
+  transform: translateY(-4px);
+}
+
+.open-invitation span {
+  margin-left: 10px;
+}
+
+.bottom-label {
+  margin-top: 45px;
+}
+
+@media (max-width: 600px) {
+  .royal-frame {
+    min-height: 550px;
+    padding: 45px 15px;
+  }
+
+  .top-label,
+  .bottom-label {
+    letter-spacing: 2px;
+  }
+}

@@ -1,0 +1,1013 @@
+/* ==========================================================================
+   Luxury Royal Wedding Invitation — Landing Page (Shubh Vivah)
+   Palette: Deep Royal Burgundy, Antique Gold & Warm Ivory
+   ========================================================================== */
+
+.shubh-page {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(56px, 8vh, 88px) clamp(16px, 4vw, 48px) clamp(32px, 5vh, 52px);
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse 85% 75% at 50% 42%,
+    #6b182a 0%,
+    #450e1a 46%,
+    #24060e 82%,
+    #160308 100%
+  );
+  color: var(--color-burgundy);
+}
+
+/* Subtle royal jaali / lattice texture behind curtains */
+.palace-jaali-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.14;
+  background-image:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(232, 209, 155, 0.35) 1px,
+      transparent 1.5px
+    ),
+    repeating-linear-gradient(
+      45deg,
+      transparent 0,
+      transparent 28px,
+      rgba(201, 164, 92, 0.25) 28px,
+      rgba(201, 164, 92, 0.25) 29px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0,
+      transparent 28px,
+      rgba(201, 164, 92, 0.25) 28px,
+      rgba(201, 164, 92, 0.25) 29px
+    );
+  background-size:
+    30px 30px,
+    60px 60px,
+    60px 60px;
+}
+
+/* Soft overhead golden chandelier lighting */
+.palace-chandelier-glow {
+  position: absolute;
+  inset: -12% 10% auto;
+  height: 75%;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 55% 65% at 50% 18%,
+    rgba(255, 226, 158, 0.34) 0%,
+    rgba(216, 175, 92, 0.16) 42%,
+    transparent 76%
+  );
+  animation: chandelierPulse 6s ease-in-out infinite alternate;
+}
+
+/* Carved golden palace pillars flanking the arch */
+.palace-side-pillars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.palace-pillar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(18px, 3vw, 44px);
+  opacity: 0.45;
+  background: linear-gradient(
+    90deg,
+    rgba(42, 7, 16, 0.9) 0%,
+    rgba(196, 154, 76, 0.38) 28%,
+    rgba(246, 231, 193, 0.45) 50%,
+    rgba(158, 117, 50, 0.35) 74%,
+    rgba(42, 7, 16, 0.9) 100%
+  );
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.55);
+}
+
+.palace-pillar--left {
+  left: clamp(58px, 14vw, 220px);
+}
+
+.palace-pillar--right {
+  right: clamp(58px, 14vw, 220px);
+}
+
+/* ==========================================================================
+   Deep Burgundy Velvet Curtains & Royal Valance
+   ========================================================================== */
+
+.palace-curtains {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  overflow: hidden;
+}
+
+.curtain-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(66px, 19vw, 290px);
+  transition:
+    transform 1.05s cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 1.05s ease;
+  will-change: transform;
+}
+
+.curtain-panel--left {
+  left: 0;
+  transform-origin: top left;
+  animation: curtainSwayLeft 9s ease-in-out infinite alternate;
+  filter: drop-shadow(18px 0 38px rgba(10, 2, 4, 0.72));
+}
+
+.curtain-panel--right {
+  right: 0;
+  transform-origin: top right;
+  animation: curtainSwayRight 9s ease-in-out infinite alternate;
+  filter: drop-shadow(-18px 0 38px rgba(10, 2, 4, 0.72));
+}
+
+.curtain-panel__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.curtain-panel__svg--right {
+  transform: scaleX(-1);
+}
+
+.curtain-tieback {
+  position: absolute;
+  top: 52.4%;
+  width: 92%;
+  height: auto;
+  filter: drop-shadow(0 10px 18px rgba(8, 1, 3, 0.62));
+}
+
+.curtain-tieback--left {
+  left: 0;
+  transform: translateY(-25%);
+}
+
+.curtain-tieback--right {
+  right: 0;
+  transform: translateY(-25%) scaleX(-1);
+}
+
+.curtain-tassel-sway {
+  transform-origin: 152px 46px;
+  animation: tasselSway 5.4s ease-in-out infinite alternate;
+}
+
+.palace-curtains--opening .curtain-panel--left {
+  animation: none;
+  transform: translateX(-104%);
+  opacity: 0.7;
+}
+
+.palace-curtains--opening .curtain-panel--right {
+  animation: none;
+  transform: translateX(104%);
+  opacity: 0.7;
+}
+
+.palace-curtains--opening .curtain-valance {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+
+/* Upper Royal Scalloped Valance */
+.curtain-valance {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: clamp(58px, 9.2vw, 108px);
+  transition:
+    transform 0.9s cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 0.9s ease;
+}
+
+.curtain-valance__svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 10px 22px rgba(10, 2, 5, 0.65));
+}
+
+.toran-drops {
+  position: absolute;
+  top: 26%;
+  left: 0;
+  right: 0;
+  height: 60px;
+}
+
+.toran-drop {
+  position: absolute;
+  top: 0;
+  width: 1.5px;
+  background: linear-gradient(
+    180deg,
+    rgba(232, 209, 155, 0.9),
+    rgba(158, 117, 50, 0.45)
+  );
+  transform-origin: top center;
+  animation: toranSwing 4.5s ease-in-out infinite alternate;
+}
+
+.toran-drop::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50% 50% 50% 50% / 38% 38% 62% 62%;
+  background: radial-gradient(circle at 35% 30%, #fff0c4, #c9a45c 60%, #8a6220);
+  box-shadow: 0 0 8px rgba(232, 209, 155, 0.6);
+}
+
+/* ==========================================================================
+   Floating Rose Petals & Soft Golden Dust Motes
+   ========================================================================== */
+
+.ambient-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.rose-petal {
+  position: absolute;
+  top: -32px;
+  border-radius: 80% 18% 72% 28% / 68% 30% 70% 32%;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation-name: petalFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  filter: drop-shadow(0 3px 5px rgba(20, 4, 8, 0.35));
+}
+
+.rose-petal--burgundy {
+  background: radial-gradient(
+    circle at 35% 30%,
+    #a52a45 0%,
+    #631124 72%,
+    #3f0815 100%
+  );
+}
+
+.rose-petal--crimson {
+  background: radial-gradient(
+    circle at 32% 28%,
+    #d45b72 0%,
+    #8e1e36 70%,
+    #5c1020 100%
+  );
+}
+
+.rose-petal--blush {
+  background: radial-gradient(
+    circle at 35% 30%,
+    #f5d8dc 0%,
+    #d896a2 68%,
+    #b36675 100%
+  );
+}
+
+.rose-petal--ivory {
+  background: radial-gradient(
+    circle at 35% 30%,
+    #fffaf2 0%,
+    #ebd6b8 72%,
+    #cfa97c 100%
+  );
+}
+
+.gold-mote {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #fff3cc 0%,
+    #e4c175 55%,
+    transparent 100%
+  );
+  opacity: 0;
+  animation-name: moteTwinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+/* ==========================================================================
+   Grand Traditional Palace Arch & Warm Ivory Sanctuary
+   ========================================================================== */
+
+.arch-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.palace-arch {
+  position: relative;
+  width: min(100%, 640px);
+  min-height: clamp(580px, 80svh, 760px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(78px, 11vw, 112px) clamp(44px, 8vw, 88px)
+    clamp(46px, 6vw, 68px);
+  filter: drop-shadow(0 30px 65px rgba(10, 2, 5, 0.72));
+  animation: archReveal 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition:
+    transform 1.05s cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 0.9s ease;
+}
+
+.shubh-page--opening .palace-arch {
+  transform: scale(1.045);
+  opacity: 0.12;
+}
+
+.palace-arch__frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Lotus Crest Finial at the Arch Apex */
+.palace-arch__apex {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(58px, 9vw, 82px);
+  color: var(--color-gold-light);
+  filter: drop-shadow(0 0 12px rgba(232, 209, 155, 0.65));
+  z-index: 3;
+}
+
+.arch-apex-finial {
+  width: 100%;
+  height: auto;
+}
+
+/* Symmetrical Floral Garlands on Arch Shoulders */
+.floral-arch-crown {
+  position: absolute;
+  top: clamp(14px, 3vw, 34px);
+  left: clamp(-46px, -4.5vw, -18px);
+  right: clamp(-46px, -4.5vw, -18px);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.floral-cluster {
+  width: clamp(134px, 27vw, 224px);
+  height: auto;
+  filter: drop-shadow(0 12px 22px rgba(24, 4, 10, 0.42));
+  transform-origin: center top;
+}
+
+.floral-cluster--left {
+  animation: floralBreezeLeft 8.5s ease-in-out infinite alternate;
+}
+
+.floral-cluster--right {
+  transform: scaleX(-1);
+  animation: floralBreezeRight 8.5s ease-in-out infinite alternate;
+}
+
+/* Bottom Inner Corner Filigrees */
+.palace-arch__corner {
+  position: absolute;
+  bottom: clamp(18px, 3vw, 28px);
+  width: clamp(46px, 7vw, 66px);
+  height: auto;
+  color: var(--color-gold-deep);
+  opacity: 0.72;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.palace-arch__corner--bl {
+  left: clamp(44px, 7.5vw, 68px);
+  transform: scaleY(-1);
+}
+
+.palace-arch__corner--br {
+  right: clamp(44px, 7.5vw, 68px);
+  transform: scale(-1, -1);
+}
+
+/* ==========================================================================
+   Central Invitation Content
+   ========================================================================== */
+
+.invitation-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Lord Ganesha Medallion & Rotating Mandala */
+.invitation-ganesha {
+  margin-bottom: 10px;
+  animation: fadeSlideUp 0.9s 0.2s ease both;
+}
+
+.ganesha-crest {
+  position: relative;
+  width: clamp(128px, 20vw, 162px);
+  height: clamp(128px, 20vw, 162px);
+  display: grid;
+  place-items: center;
+}
+
+.ganesha-crest__aura {
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(232, 198, 120, 0.48) 0%,
+    rgba(201, 164, 92, 0.18) 46%,
+    transparent 74%
+  );
+  animation: ganeshaGlow 4s ease-in-out infinite alternate;
+}
+
+.ganesha-crest__mandala {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: mandalaSpin 48s linear infinite;
+  opacity: 0.92;
+}
+
+.ganesha-crest__medallion {
+  position: relative;
+  width: 58%;
+  height: 58%;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(
+    circle at 38% 28%,
+    #701b2e 0%,
+    #4a101d 60%,
+    #2b0710 100%
+  );
+  border: 2px solid var(--color-gold);
+  outline: 1px solid rgba(158, 117, 50, 0.65);
+  outline-offset: 4px;
+  box-shadow:
+    0 10px 24px rgba(42, 7, 16, 0.42),
+    inset 0 0 16px rgba(232, 209, 155, 0.25);
+}
+
+.ganesha-crest__svg {
+  width: 82%;
+  height: 82%;
+}
+
+/* Invocation & Headings */
+.invocation-line {
+  font-family: var(--font-hindi);
+  font-size: clamp(13.5px, 1.8vw, 16.5px);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--color-gold-deep);
+  margin-bottom: 6px;
+  animation: fadeSlideUp 0.9s 0.32s ease both;
+}
+
+.shubh-heading {
+  font-family: var(--font-hindi-display);
+  font-size: clamp(44px, 7.6vw, 76px);
+  font-weight: 400;
+  line-height: 1.12;
+  color: #5a1122;
+  background: linear-gradient(180deg, #74192e 0%, #4a0e1c 62%, #330812 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 1px rgba(255, 248, 232, 0.9))
+    drop-shadow(0 6px 14px rgba(94, 20, 36, 0.22));
+  margin: 2px 0 8px;
+  animation: fadeSlideUp 0.95s 0.44s ease both;
+}
+
+/* Ornamental Gold Divider */
+.royal-divider {
+  width: min(82%, 340px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--color-gold-deep);
+  margin: 10px 0 14px;
+  animation: fadeSlideUp 0.9s 0.56s ease both;
+}
+
+.royal-divider--bottom {
+  width: min(68%, 270px);
+  margin: 14px 0 22px;
+  animation-delay: 0.78s;
+}
+
+.royal-divider__line {
+  flex: 1;
+  height: 1px;
+}
+
+.royal-divider__line--left {
+  background: linear-gradient(90deg, transparent, rgba(158, 117, 50, 0.85));
+}
+
+.royal-divider__line--right {
+  background: linear-gradient(90deg, rgba(158, 117, 50, 0.85), transparent);
+}
+
+.royal-divider__emblem {
+  width: 52px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.royal-eyebrow {
+  font-family: var(--font-display);
+  font-size: clamp(9.5px, 1.2vw, 11.5px);
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: #845e27;
+  margin-bottom: 10px;
+  animation: fadeSlideUp 0.9s 0.64s ease both;
+}
+
+/* Couple Names Lockup */
+.couple-lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin: 2px 0 4px;
+  animation: fadeSlideUp 0.95s 0.72s ease both;
+}
+
+.couple-name {
+  font-family: var(--font-heading);
+  font-size: clamp(42px, 7.2vw, 66px);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: 0.04em;
+  color: #460e1b;
+  text-shadow: 0 1px 0 rgba(255, 250, 240, 0.85);
+}
+
+.couple-weds {
+  font-family: var(--font-script);
+  font-size: clamp(32px, 5vw, 46px);
+  font-weight: 400;
+  line-height: 1.05;
+  color: #a4762c;
+  background: linear-gradient(90deg, #8b6120 0%, #c99b49 45%, #a17228 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding: 2px 10px;
+}
+
+.wedding-date {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  letter-spacing: 0.28em;
+  color: #6b1b2b;
+  margin-bottom: 18px;
+}
+
+/* ==========================================================================
+   Premium Burgundy & Gold "Open Invitation" Button
+   ========================================================================== */
+
+.open-invite-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 34px;
+  border-radius: 999px;
+  border: 1.5px solid #d9b66a;
+  outline: 1px solid rgba(232, 209, 155, 0.42);
+  outline-offset: 4px;
+  background: linear-gradient(135deg, #6f1a2d 0%, #4a0f1d 52%, #2f0811 100%);
+  color: var(--color-ivory-warm);
+  font-family: var(--font-display);
+  font-size: clamp(11.5px, 1.4vw, 13px);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  overflow: hidden;
+
+  cursor: pointer;
+  box-shadow:
+    0 12px 28px rgba(42, 7, 16, 0.36),
+    inset 0 1px 0 rgba(246, 231, 193, 0.38);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+  animation: fadeSlideUp 0.9s 0.88s ease both;
+}
+
+.open-invite-btn__shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(246, 231, 193, 0.32) 48%,
+    transparent 76%
+  );
+  transform: translateX(-125%);
+  transition: transform 0.85s ease;
+}
+
+.open-invite-btn__diamond,
+.open-invite-btn__icon {
+  color: var(--color-gold-light);
+  position: relative;
+  z-index: 1;
+}
+
+.open-invite-btn__diamond {
+  font-size: 11px;
+}
+
+.open-invite-btn__label {
+  position: relative;
+  z-index: 1;
+}
+
+.open-invite-btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  border-color: #f5e2ad;
+  box-shadow:
+    0 16px 34px rgba(42, 7, 16, 0.45),
+    0 0 24px rgba(217, 182, 106, 0.45),
+    inset 0 1px 0 rgba(255, 244, 214, 0.55);
+}
+
+.open-invite-btn:hover:not(:disabled) .open-invite-btn__shimmer {
+  transform: translateX(125%);
+}
+
+.open-invite-btn:active:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.open-invite-btn:focus-visible {
+  outline: 2px solid var(--color-gold-shimmer);
+  outline-offset: 6px;
+}
+
+.open-invite-btn:disabled {
+  cursor: wait;
+  opacity: 0.9;
+}
+
+/* ==========================================================================
+   Lightweight GPU-Friendly Animations
+   ========================================================================== */
+
+@keyframes archReveal {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mandalaSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ganeshaGlow {
+  from {
+    opacity: 0.65;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes chandelierPulse {
+  from {
+    opacity: 0.72;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes curtainSwayLeft {
+  from {
+    transform: skewX(0deg);
+  }
+  to {
+    transform: skewX(-0.7deg);
+  }
+}
+
+@keyframes curtainSwayRight {
+  from {
+    transform: skewX(0deg);
+  }
+  to {
+    transform: skewX(0.7deg);
+  }
+}
+
+@keyframes toranSwing {
+  from {
+    transform: rotate(-2.5deg);
+  }
+  to {
+    transform: rotate(2.5deg);
+  }
+}
+
+@keyframes tasselSway {
+  from {
+    transform: rotate(-2.2deg);
+  }
+  to {
+    transform: rotate(2.2deg);
+  }
+}
+
+@keyframes floralBreezeLeft {
+  from {
+    transform: rotate(-0.8deg);
+  }
+  to {
+    transform: rotate(0.9deg);
+  }
+}
+
+@keyframes floralBreezeRight {
+  from {
+    transform: scaleX(-1) rotate(-0.8deg);
+  }
+  to {
+    transform: scaleX(-1) rotate(0.9deg);
+  }
+}
+
+@keyframes petalFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -5vh, 0) rotate(var(--petal-rot, 0deg));
+  }
+  12% {
+    opacity: 0.88;
+  }
+  80% {
+    opacity: 0.78;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--petal-drift, 24px), 108vh, 0)
+      rotate(calc(var(--petal-rot, 0deg) + 210deg));
+  }
+}
+
+@keyframes moteTwinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.2);
+  }
+}
+
+/* ==========================================================================
+   Responsive Design (Tablet & Mobile)
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .curtain-panel {
+    width: clamp(56px, 14vw, 145px);
+  }
+
+  .palace-pillar {
+    display: none;
+  }
+
+  .floral-arch-crown {
+    left: -18px;
+    right: -18px;
+  }
+
+  .floral-cluster {
+    width: clamp(128px, 23vw, 182px);
+  }
+}
+
+@media (max-width: 600px) {
+  .shubh-page {
+    padding: 58px 10px 28px;
+  }
+
+  .curtain-panel {
+    width: 48px;
+  }
+
+  .curtain-tieback {
+    display: none;
+  }
+
+  .curtain-valance {
+    height: 52px;
+  }
+
+  .toran-drops {
+    display: none;
+  }
+
+  .palace-arch {
+    min-height: 560px;
+    padding: 76px 34px 44px;
+  }
+
+  .floral-arch-crown {
+    top: 12px;
+    left: -14px;
+    right: -14px;
+  }
+
+  .floral-cluster {
+    width: 118px;
+  }
+
+  .palace-arch__apex {
+    top: -9px;
+    width: 52px;
+  }
+
+  .palace-arch__corner {
+    width: 40px;
+    bottom: 18px;
+  }
+
+  .palace-arch__corner--bl {
+    left: 34px;
+  }
+
+  .palace-arch__corner--br {
+    right: 34px;
+  }
+
+  .ganesha-crest {
+    width: 118px;
+    height: 118px;
+  }
+
+  .invocation-line {
+    font-size: 13px;
+    letter-spacing: 0.1em;
+  }
+
+  .royal-eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.22em;
+  }
+
+  .couple-name {
+    font-size: 40px;
+  }
+
+  .couple-weds {
+    font-size: 31px;
+  }
+
+  .open-invite-btn {
+    padding: 13px 26px;
+    letter-spacing: 0.16em;
+  }
+}
+
+@media (max-width: 380px) {
+  .curtain-panel {
+    width: 34px;
+  }
+
+  .palace-arch {
+    padding: 70px 26px 38px;
+  }
+
+  .couple-name {
+    font-size: 35px;
+  }
+
+  .open-invite-btn {
+    padding: 12px 22px;
+    font-size: 11px;
+  }
+}
+
+/* Accessibility: respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .palace-chandelier-glow,
+  .curtain-panel--left,
+  .curtain-panel--right,
+  .curtain-tassel-sway,
+  .floral-cluster--left,
+  .floral-cluster--right,
+  .toran-drop,
+  .rose-petal,
+  .gold-mote,
+  .ganesha-crest__mandala,
+  .ganesha-crest__aura,
+  .palace-arch,
+  .invitation-ganesha,
+  .invocation-line,
+  .shubh-heading,
+  .royal-divider,
+  .royal-eyebrow,
+  .couple-lockup,
+  .open-invite-btn {
+    animation: none !important;
+  }
+
+  .rose-petal,
+  .gold-mote {
+    display: none;
+  }
+
+  .curtain-panel,
+  .curtain-valance,
+  .palace-arch,
+  .open-invite-btn,
+  .open-invite-btn__shimmer {
+    transition-duration: 0.01ms !important;
+  }
+}

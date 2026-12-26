@@ -1,7 +1,5 @@
-const MANTRA_URL =
-  "https://thesurajdev.github.io/wedding-invite/ganesh_mantra.mp3";
-const WEDDING_URL =
-  "https://thesurajdev.github.io/wedding-invite/wedding_song.mp3";
+const MANTRA_URL = "/audio/ganesh_mantra.mp3";
+const WEDDING_URL = "/audio/wedding_song.mp3";
 
 const FADE_MS = 2500;
 

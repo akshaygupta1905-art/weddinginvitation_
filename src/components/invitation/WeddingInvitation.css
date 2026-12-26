@@ -1145,3 +1145,8 @@
     margin-top: 20px;
   }
 }
+
+.royal-invite-site .wh .wh-info p::first-letter {
+  font-size: 1em;
+  color: inherit;
+}

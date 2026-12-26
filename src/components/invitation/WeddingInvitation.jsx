@@ -526,10 +526,6 @@ function WeddingInvitation({ onBackToVandana, onBackToLanding }) {
               <h2 className="section-title section-title--light">
                 Wedding Celebrations
               </h2>
-              <p className="section-subtitle section-subtitle--light">
-                Swipe on mobile or use arrows to explore each auspicious
-                ceremony
-              </p>
             </div>
 
             <EventsCarousel events={events} coupleLabel={coupleLabel} />

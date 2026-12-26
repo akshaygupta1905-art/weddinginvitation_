@@ -1011,3 +1011,151 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ==========================================================================
+   Phone: poora page ek screen me + naya "Open Invitation" button
+   ========================================================================== */
+
+@media (max-width: 600px) {
+  .shubh-page {
+    /* --p screen ki chaudai aur unchai dono se banta hai */
+    --p: min(1vw, 0.55vh);
+    --p: min(1vw, 0.55svh);
+    box-sizing: border-box;
+    height: 100vh;
+    height: 100svh;
+    min-height: 520px;
+    padding: 46px 8px 12px;
+  }
+
+  .shubh-page .curtain-panel {
+    width: 30px;
+  }
+
+  .shubh-page .curtain-valance {
+    height: 44px;
+  }
+
+  .arch-stage,
+  .shubh-page .palace-arch {
+    height: 100%;
+  }
+
+  .shubh-page .palace-arch {
+    box-sizing: border-box;
+    min-height: 0;
+    padding: calc(var(--p) * 15) 20px calc(var(--p) * 6);
+  }
+
+  .shubh-page .invitation-ganesha {
+    margin-bottom: 0;
+  }
+
+  .shubh-page .ganesha-crest {
+    width: calc(var(--p) * 29);
+    height: calc(var(--p) * 29);
+  }
+
+  .shubh-page .invocation-line {
+    font-size: max(11px, calc(var(--p) * 3.5));
+    margin-bottom: 0;
+  }
+
+  .shubh-page .shubh-heading {
+    font-size: calc(var(--p) * 13.5);
+    margin: 0;
+  }
+
+  .shubh-page .royal-divider {
+    margin: calc(var(--p) * 2) 0;
+  }
+
+  .shubh-page .royal-eyebrow {
+    font-size: max(8px, calc(var(--p) * 2.5));
+    margin-bottom: calc(var(--p) * 2);
+  }
+
+  .shubh-page .couple-lockup {
+    gap: 0;
+    margin: 0;
+  }
+
+  .shubh-page .couple-name {
+    font-size: calc(var(--p) * 12);
+  }
+
+  .shubh-page .couple-weds {
+    font-size: calc(var(--p) * 8.5);
+  }
+
+  .shubh-page .royal-divider--bottom {
+    margin: calc(var(--p) * 2.5) 0 calc(var(--p) * 5);
+  }
+
+  /* Button: chauda, sunehra kinara, halki dhadkan */
+  .shubh-page .open-invite-btn {
+    width: min(90%, 270px);
+    min-height: 54px;
+    flex-shrink: 0;
+    gap: 12px;
+    padding: 14px 18px;
+    border: 2px solid #f0d58f;
+    outline: 1px solid rgba(201, 164, 92, 0.75);
+    outline-offset: 4px;
+    background: linear-gradient(180deg, #8c2039 0%, #5c1023 52%, #3a0814 100%);
+    color: #ffe9b0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+    box-shadow:
+      0 10px 22px rgba(42, 7, 16, 0.45),
+      inset 0 1px 0 rgba(255, 238, 190, 0.55),
+      inset 0 -3px 8px rgba(0, 0, 0, 0.4);
+    animation:
+      fadeSlideUp 0.9s 0.88s ease both,
+      inviteBeat 2.2s 2s ease-in-out infinite;
+  }
+
+  .shubh-page .open-invite-btn__shimmer {
+    animation: inviteShine 3s 2s ease-in-out infinite;
+  }
+
+  .shubh-page .open-invite-btn:active:not(:disabled) {
+    animation: none;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes inviteBeat {
+  0%,
+  100% {
+    box-shadow:
+      0 10px 22px rgba(42, 7, 16, 0.45),
+      0 0 0 0 rgba(217, 182, 106, 0.55),
+      inset 0 1px 0 rgba(255, 238, 190, 0.55);
+  }
+  50% {
+    box-shadow:
+      0 10px 22px rgba(42, 7, 16, 0.45),
+      0 0 0 10px rgba(217, 182, 106, 0),
+      inset 0 1px 0 rgba(255, 238, 190, 0.55);
+  }
+}
+
+@keyframes inviteShine {
+  0% {
+    transform: translateX(-125%);
+  }
+  55%,
+  100% {
+    transform: translateX(125%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .open-invite-btn,
+  .open-invite-btn__shimmer {
+    animation: none !important;
+  }
+}

@@ -1070,3 +1070,119 @@
     width: min(100%, 200px);
   }
 }
+
+/* Phone: chhota envelope aur compact Ganesh card */
+@media (max-width: 600px) {
+  .vandana-page {
+    box-sizing: border-box;
+  }
+  .vandana-stage {
+    justify-items: center;
+    gap: 22px;
+  }
+  .vandana-sanctuary {
+    box-sizing: border-box;
+    width: min(100%, 290px);
+    padding: 14px 12px 16px;
+    outline-offset: 5px;
+  }
+  .vandana-ganesha {
+    margin-bottom: 0;
+    zoom: 0.6;
+  }
+  .vandana-invocation {
+    font-size: 17px;
+    letter-spacing: 0.08em;
+  }
+  .vandana-divider {
+    margin: 6px 0;
+  }
+  .vandana-divider--sm,
+  .vandana-subcaption {
+    display: none;
+  }
+  .vandana-shloka {
+    font-size: 13px;
+    line-height: 1.7;
+    letter-spacing: 0;
+  }
+  .envelope-dock {
+    gap: 12px;
+  }
+  .envelope-shell {
+    width: 160px;
+  }
+  .envelope-seal {
+    width: 38px;
+    height: 38px;
+  }
+  .envelope-dock__hint {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+  }
+}
+
+@media (max-width: 600px) and (max-height: 600px) {
+  .vandana-stage {
+    gap: 12px;
+  }
+  .vandana-ganesha {
+    zoom: 0.45;
+  }
+  .envelope-shell {
+    width: 140px;
+  }
+}
+
+/* Phone: Ganesh card gol design ke beech mein, chhota envelope circle ke neeche */
+@media (max-width: 600px) {
+  .vandana-page {
+    /* --d circle ka size, --t circle ke upar ki jagah */
+    --d: min(100vw, 100vh - 230px);
+    --d: min(100vw, 100svh - 230px);
+    --t: max(56px, (100vh - var(--d) - 150px) / 2);
+    --t: max(56px, (100svh - var(--d) - 150px) / 2);
+    box-sizing: border-box;
+    align-items: flex-start;
+    padding: var(--t) 14px 12px;
+  }
+  .vandana-backdrop-mandala {
+    top: calc(var(--t) + var(--d) / 2);
+    left: 50%;
+    width: var(--d);
+    height: var(--d);
+    opacity: 0.3;
+  }
+  .vandana-stage {
+    grid-template-rows: var(--d) auto;
+    gap: 4px;
+  }
+  .vandana-sanctuary {
+    align-self: center;
+    width: min(240px, var(--d) * 0.7);
+    padding: 14px 10px 26px;
+  }
+  .vandana-ganesha {
+    zoom: 0.52;
+  }
+  .vandana-invocation {
+    font-size: 16px;
+  }
+  .vandana-shloka {
+    margin: 0;
+    font-size: 12px;
+  }
+  .envelope-dock {
+    gap: 8px;
+  }
+  .envelope-dock__eyebrow {
+    font-size: 10px;
+  }
+  .envelope-shell {
+    width: 148px;
+  }
+  .envelope-seal {
+    width: 36px;
+    height: 36px;
+  }
+}

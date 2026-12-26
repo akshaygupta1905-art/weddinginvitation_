@@ -1079,3 +1079,19 @@
     transform: none;
   }
 }
+
+/* parivaar: naam, mata-pita aur shahar alag-alag line mein */
+.family-blessings__names {
+  white-space: pre-line;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+.family-blessings__names::first-line {
+  font-size: 1.3em;
+  font-weight: 700;
+}
+@media (min-width: 721px) {
+  .family-blessings {
+    align-items: flex-start;
+  }
+}

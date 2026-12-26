@@ -19,7 +19,10 @@ function MusicPlayer({ src, label = "Royal Wedding Music" }) {
     if (!active) return;
     try {
       active.master.gain.cancelScheduledValues(active.ctx.currentTime);
-      active.master.gain.linearRampToValueAtTime(0.0001, active.ctx.currentTime + 0.35);
+      active.master.gain.linearRampToValueAtTime(
+        0.0001,
+        active.ctx.currentTime + 0.35,
+      );
       setTimeout(() => {
         active.oscillators.forEach((osc) => {
           try {
@@ -106,7 +109,11 @@ function MusicPlayer({ src, label = "Royal Wedding Music" }) {
   };
 
   return (
-    <div className="music-player" role="region" aria-label="Background music controls">
+    <div
+      className="music-player"
+      role="region"
+      aria-label="Background music controls"
+    >
       {src && (
         <audio
           ref={audioRef}

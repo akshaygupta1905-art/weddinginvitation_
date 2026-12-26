@@ -472,6 +472,7 @@
 //     </div>
 //   );
 // }
+
 import { useEffect, useRef, useState } from "react";
 import { CalendarPlus, MapPin } from "lucide-react";
 

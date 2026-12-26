@@ -1095,3 +1095,53 @@
     align-items: flex-start;
   }
 }
+/* ---------- Phone ---------- */
+@media (max-width: 480px) {
+  .invite-nav__inner {
+    min-height: 0;
+    gap: 6px;
+    padding: 6px 10px;
+  }
+
+  .invite-section {
+    padding: 28px 10px;
+  }
+
+  .parchment-card {
+    padding: 28px 16px;
+    border-radius: 14px;
+  }
+
+  .parchment-card__florals svg {
+    max-height: 64px;
+  }
+
+  .parchment-card__hindi-heading {
+    font-size: 24px;
+  }
+
+  .parchment-card__hindi-body {
+    font-size: 14.5px;
+    line-height: 1.8;
+    text-wrap: balance;
+  }
+
+  .parchment-card__divider {
+    margin-block: 14px;
+  }
+
+  .parchment-card__english-heading {
+    font-size: 22px;
+  }
+
+  .parchment-card__english-body {
+    font-size: 13.5px;
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+
+  .family-blessings {
+    gap: 10px;
+    margin-top: 20px;
+  }
+}

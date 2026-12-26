@@ -147,9 +147,8 @@ export const weddingConfig = {
     hindiTitle: "शुभ विवाह",
     eyebrow: "With the Divine Blessings of Lord Ganesha",
   },
-
-  dateDisplay: "Wedding Date — To Be Announced",
-  cityDisplay: "City — To Be Announced",
+  dateDisplay: "19 January 2027",
+  cityDisplay: "Segaon, Khargone",
 
   invitationMessage: {
     hindiHeading: "सादर आमंत्रण",
